@@ -376,7 +376,7 @@ try{ if(localStorage.getItem('cookie_ok')==='1') initMetrika(); }catch(e){}
         <a href="#catalog" class="btn">Смотреть каталог</a>
       </div>
       <div class="hero-img">
-        <img src="images/po1-1.jpg" alt="Ваза с ирисами" loading="eager">
+        <img src="images/po1-1.jpg" alt="Ваза с ирисами" loading="eager" width="1200" height="1200">
       </div>
     </div>
   </section>
@@ -393,12 +393,12 @@ try{ if(localStorage.getItem('cookie_ok')==='1') initMetrika(); }catch(e){}
       </div>
       <div class="cats">
         <a href="#catalog" class="cat" data-filter="Интерьер">
-          <div class="cat-img"><img src="images/in1-1.jpg" alt="Интерьер"></div>
+          <div class="cat-img"><img src="images/in1-1.jpg" alt="Интерьер" loading="lazy" width="1200" height="1200"></div>
           <div class="cat-title">Интерьер</div>
           <div class="cat-count">Кашпо, подсвечники, подставки, декор</div>
         </a>
         <a href="#catalog" class="cat" data-filter="Посуда">
-          <div class="cat-img"><img src="images/po3-1.jpg" alt="Посуда"></div>
+          <div class="cat-img"><img src="images/po3-1.jpg" alt="Посуда" loading="lazy" width="1200" height="1200"></div>
           <div class="cat-title">Посуда</div>
           <div class="cat-count">Банки для хранения, сахарницы</div>
         </a>
@@ -426,7 +426,7 @@ try{ if(localStorage.getItem('cookie_ok')==='1') initMetrika(); }catch(e){}
     <div class="container">
       <div class="author-block">
         <div class="author-img">
-          <img src="images/author.jpg" alt="Женя Зайцева" loading="lazy">
+          <img src="images/author.jpg" alt="Женя Зайцева" loading="lazy" width="684" height="900">
         </div>
         <div class="author-text">
           <div class="eyebrow">Об авторе</div>
@@ -765,7 +765,7 @@ function renderDrawer(){
     total += sum;
     return `
       <div class="cart-item">
-        <div class="cart-item-img"><img src="${(p.media && p.media[0]) || ''}" alt=""></div>
+        <div class="cart-item-img"><img src="${(p.media && p.media[0]) || ''}" alt="" loading="lazy"></div>
         <div>
           <div class="cart-item-name">${p.name}</div>
           <div class="cart-item-price">${fmt(p.price)} · ${p.size}</div>
@@ -828,14 +828,14 @@ function renderModalMedia(){
   const isVideo = cur.match(/\.(mp4|webm|mov)$/i);
   const mainTag = isVideo
     ? `<video src="${cur}" controls autoplay muted loop playsinline></video>`
-    : `<img src="${cur}" alt="${p.name}">`;
+    : `<img src="${cur}" alt="${p.name}" loading="lazy">`;
   let thumbs = '';
   if (media.length > 1){
     thumbs = `<div class="modal-thumbs">${media.map((m, i) => {
       const isVid = m.match(/\.(mp4|webm|mov)$/i);
       const thumbContent = isVid
         ? `<video src="${m}" muted playsinline preload="metadata"></video><div class="thumb-play">▶</div>`
-        : `<img src="${m}" alt="">`;
+        : `<img src="${m}" alt="" loading="lazy">`;
       return `<button class="modal-thumb${i===modalIdx?' active':''}" onclick="setModalMedia(${i})" aria-label="Фото ${i+1}">${thumbContent}</button>`;
     }).join('')}</div>`;
   }
@@ -934,8 +934,7 @@ document.addEventListener('keydown', e => {
 renderFilters();
 renderProducts();
 updateCartCount();
-initCookie();
-console.log('%c[ceramick] v37 (single file)', 'color:#8B6F47;font-weight:bold', PRODUCTS.length);
+initCookie();', 'color:#8B6F47;font-weight:bold', PRODUCTS.length);
 
 </script>
 </body>
